@@ -113,7 +113,7 @@ canvas:focus{outline:none}
   <div class="panel" id="coverPanel">
     <div class="card">
       <h1 class="coverTitle">Robot Run</h1>
-      <p class="coverBy">by Discover SAP Team</p>
+      <p class="coverBy">by Discover SAP</p>
       <canvas class="coverArt" id="coverArt" width="720" height="300" aria-hidden="true"></canvas>
       <button class="primary" id="coverStart" type="button">Tap to start</button>
     </div>
@@ -803,7 +803,16 @@ function drawHUD() {
   text('TIME ' + Math.ceil(left), 82, 28, 18, 'left', warn ? '#FF6B6B' : '#FFFFFF');
   drawToken(226, 22, 1);
   text('× ' + coinCount, 246, 28, 18);
-  if (playerName) text(playerName, 82, 52, 14, 'left', '#FFE8A3', 400);
+  if (playerName) {
+    // same style as TIME and the gem count; centred between the gem count and the hearts, shrinking a little if needed
+    const left = 300, right = VW - 66 - (lives - 1) * 24 - 24;
+    let size = 18;
+    ctx.font = '600 ' + size + 'px "Silkscreen", ui-monospace, monospace';
+    let w = ctx.measureText(playerName).width;
+    if (w > right - left) { size = Math.max(13, Math.floor(size * (right - left) / w)); ctx.font = '600 ' + size + 'px "Silkscreen", ui-monospace, monospace'; w = ctx.measureText(playerName).width; }
+    if (w <= right - left) text(playerName, (left + right) / 2, 28, size, 'center');
+    else text(playerName, 82, 54, 18, 'left');
+  }
   for (let i = 0; i < lives; i++) heart(VW - 66 - i * 24, 14);
 }
 
